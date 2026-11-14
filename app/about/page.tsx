@@ -46,7 +46,7 @@ export default function AboutPage() {
                     <Reveal delay={i * 80} className="min-w-0 flex-1 pt-10 pb-[72px]">
                       <span className={`mb-4 flex items-center ${item.logoLarge ? "h-16" : "h-10"}`}>
                         {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={item.logo} alt="" className={`h-full w-auto ${item.logoLarge ? "max-w-[200px]" : "max-w-[160px]"} object-contain`} loading="lazy" />
+                        <img src={item.logo} alt="" width={item.logo === "/logos/experience/apple-uc.webp" ? 200 : undefined} height={item.logo === "/logos/experience/apple-uc.webp" ? 64 : undefined} className={`h-full w-auto ${item.logoLarge ? "max-w-[200px]" : "max-w-[160px]"} object-contain`} loading="lazy" />
                       </span>
                       <p className="text-base text-muted">{item.period}</p>
                       <h3 className="mt-3 text-[40px] font-bold leading-[1.1] tracking-[-0.04em] [overflow-wrap:anywhere]">
@@ -112,7 +112,7 @@ export default function AboutPage() {
             ))}
             <li className="pt-12">
               <MotionLink href="/contact" className="group text-2xl text-fg transition-colors hover:text-muted focus-visible:text-muted motion-reduce:transition-none">
-                <span className="group-hover:underline group-focus-visible:underline">Read more</span>
+                <span className="group-hover:underline group-focus-visible:underline">Contact Prana</span>
               </MotionLink>
             </li>
           </ul>

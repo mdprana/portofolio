@@ -31,7 +31,13 @@ function load(source) {
    for (const slug of inventory.filter(s => !['fishpro', 'agen-inbox'].includes(s))) {
      const original = before.projects.find(p => p.slug === slug);
      assert.ok(original, `Missing preservation baseline: ${slug}`);
-     assert.deepEqual(projectBySlug(slug), { ...original, featured: featured.includes(slug) });
+      const current = projectBySlug(slug);
+      const copyOnly = {
+        siraja: { caseStudy: { ...current.caseStudy, result: original.caseStudy.result }, gallery: current.gallery.map((asset, i) => ({ ...asset, alt: original.gallery[i].alt })) },
+        emotiscan: { caseStudy: { ...current.caseStudy, result: original.caseStudy.result } },
+        'substrate-dev-template': { caseStudy: { ...current.caseStudy, result: original.caseStudy.result }, gallery: current.gallery.map((asset, i) => ({ ...asset, alt: original.gallery[i].alt })) },
+      };
+      assert.deepEqual({ ...current, ...copyOnly[slug] }, { ...original, featured: featured.includes(slug) });
    }
   for (const [index, slug] of inventory.entries()) assert.equal(nextProject(slug).slug, inventory[(index + 1) % inventory.length]);
   for (const [slug, title, year, role, type, stack, repo, gallery] of [
@@ -59,13 +65,15 @@ function load(source) {
   const sj = projectBySlug('siraja');
   assert.match(sj.summary, /52 MFCC.*CNN-LSTM.*Normal, Murmur or Artifact/);
   assert.match(sj.caseStudy.approach, /Our team used/);
-  assert.match(sj.caseStudy.result, /screening aid, not a diagnostic device.*does not replace professional medical assessment/);
+   assert.match(sj.caseStudy.result, /screening aid, not a diagnostic device.*does not replace professional medical assessment/);
+   assert.match(sj.caseStudy.result, /local run of the academic app.*live demo has not been verified/);
   const es = projectBySlug('emotiscan');
   assert.match(es.summary, /GLCM.*artificial neural network.*eight AffectNet classes/);
   for (const label of ['anger', 'disgust', 'fear', 'happiness', 'neutral', 'sadness', 'surprise', 'contempt']) assert.ok(es.caseStudy.problem.includes(label));
   assert.match(es.caseStudy.approach, /desktop GLCM and Streamlit histogram\/summary-statistic feature pipelines differ; web inference equivalence is not verified/);
   assert.match(es.caseStudy.result, /individual images or camera snapshots, not continuous video/);
-  assert.match(es.caseStudy.result, /Expression labels do not establish a person's internal emotional state/);
+   assert.match(es.caseStudy.result, /Expression labels do not establish a person's internal emotional state/);
+   assert.match(es.caseStudy.result, /not been independently reproduced.*local run.*live demo has not been verified/);
   for (const asset of es.gallery.slice(2)) assert.match(asset.alt, /not independently reproduced/);
   for (const slug of ['siraja', 'emotiscan']) assert.deepEqual(fs.readdirSync(path.join(root, 'public/projects', slug)).sort(), projectBySlug(slug).gallery.map(a => path.basename(a.src)).sort());
   for (const [slug, title, year, role, type, stack, demo, gallery, logos] of [
@@ -98,8 +106,8 @@ function load(source) {
   const pk = projectBySlug('substrate-dev-template');
   assert.match(pk.caseStudy.approach, /contributed the interface on a bootcamp starter repository, not the original chain architecture/);
   assert.match(pk.caseStudy.approach, /React 19.*Westend.*Zombienet.*custom RPC.*wallet connection/);
-  assert.match(pk.caseStudy.result, /no transaction was submitted during capture.*Transfer execution is not independently verified/);
-  assert.match(pk.gallery[2].alt, /preparation.*no transaction submitted/);
+   assert.match(pk.caseStudy.result, /Screenshots show preparation only.*Transaction submission and transfer execution have not been independently verified.*not a production-ready runtime implementation/);
+   assert.match(pk.gallery[2].alt, /preparation.*execution is unverified/);
   const ai = projectBySlug('agen-inbox');
    const originalAi = before.projects.find(p => p.slug === 'agen-inbox');
    for (const key of ['slug', 'title', 'year', 'tags', 'role', 'type', 'cover', 'repoUrl', 'demoUrl', 'metrics']) assert.deepEqual(ai[key], originalAi[key], `Agen preserved field: ${key}`);
@@ -110,8 +118,8 @@ function load(source) {
    assert.match(cloudflare, /<path\b/);
    assert.doesNotMatch(cloudflare, /<script|<image|href=|onload=/i);
    assert.match(ai.caseStudy.approach, /Google Sheets integration, Cloudflare email ingestion and Upstash-backed session storage.*manual.*BERHASIL\/GAGAL.*selected Status cell.*no automatic activation/);
-   assert.match(ai.caseStudy.result, /Gallery and cover workspace views use synthetic demonstration data captured from the real frontend in local isolation.*public login uses no credentials.*No live mailbox read, activation or Google Sheets write was performed or verified.*repository is private/);
-   for (const [index, asset] of ai.gallery.entries()) assert.match(asset.alt, index < 5 ? /synthetic demonstration data/ : /public login, no credentials/);
+    assert.match(ai.caseStudy.result, /restricted-access workspace with a private repository.*real frontend running locally with synthetic demonstration data.*public login.*empty fields.*Live mailbox access, activation and Google Sheets writes remain unverified/);
+    for (const [index, asset] of ai.gallery.entries()) assert.match(asset.alt, index < 5 ? /synthetic demonstration data/ : /public login with empty credential fields/);
     assert.doesNotMatch(JSON.stringify(ai), /redacted|sanitized owner/i);
   assert.doesNotMatch(JSON.stringify([pk, ai]), /\bBRI\b|\d+(?:\.\d+)?%/i);
   const fp = projectBySlug('fishpro');
@@ -135,7 +143,8 @@ function load(source) {
     assert.equal(metadata.format, 'webp');
     assert.deepEqual([metadata.width, metadata.height], [asset.width, asset.height]);
   }
-  assert.doesNotMatch(JSON.stringify(fp.caseStudy), /\d+(?:\.\d+)?%/);
+   assert.doesNotMatch(JSON.stringify(fp.caseStudy), /\d+(?:\.\d+)?%/);
+   assert.match(fp.caseStudy.result, /public demo on Vercel with resettable fictional seed data, also used in the gallery/);
    const detailSource = fs.readFileSync(path.join(root, 'app/projects/[slug]/page.tsx'), 'utf8');
    assert.doesNotMatch(detailSource, /\.filter\(|findIndex\(/);
    assert.match(detailSource, /src=\{stackLogos\[name\]\}/);

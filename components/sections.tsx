@@ -124,7 +124,7 @@ export function Capabilities() {
         ))}
         <li className="pt-12">
           <MotionLink href="/about" className="group text-2xl text-fg transition-colors hover:text-muted focus-visible:text-muted motion-reduce:transition-none">
-            <span className="group-hover:underline group-focus-visible:underline">Read more</span>
+            <span className="group-hover:underline group-focus-visible:underline">More about Prana</span>
           </MotionLink>
         </li>
       </ul>
@@ -269,7 +269,7 @@ export function Highlights() {
 
       <div className="flex justify-center pt-12">
         <a href={certificationsUrl} {...external} className="group text-2xl text-fg transition-colors hover:text-muted focus-visible:text-muted motion-reduce:transition-none">
-          <span className="group-hover:underline group-focus-visible:underline">Read more</span>
+          <span className="group-hover:underline group-focus-visible:underline">View certifications</span>
         </a>
       </div>
     </section>

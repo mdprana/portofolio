@@ -22,7 +22,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const project = projectBySlug(slug);
   return {
-    title: project ? `${project.title} — ${project.type}` : "Project",
+    title: project ? `${project.title} | ${project.type}` : "Project",
     description: project?.summary ?? project?.caseStudy.problem,
   };
 }

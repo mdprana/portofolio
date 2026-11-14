@@ -19,8 +19,8 @@ const site = "https://www.mdprana.site";
 export const metadata: Metadata = {
   metadataBase: new URL(site),
   title: {
-    default: "Prana — Data Scientist & ML Engineer",
-    template: "%s — Prana",
+    default: "Prana | Data Scientist & ML Engineer",
+    template: "%s | Prana",
   },
   description:
     "Portfolio of Prana, a data scientist and ML engineer building machine learning models, data pipelines, and web experiences.",
@@ -28,9 +28,9 @@ export const metadata: Metadata = {
     type: "website",
     url: site,
     siteName: "Prana",
-    title: "Prana — Data Scientist & ML Engineer",
+    title: "Prana | Data Scientist & ML Engineer",
     description:
-      "Machine learning models, data pipelines, and web experiences that are accurate, fast, and measurable.",
+      "Machine learning, data automation, and web applications by Prana, a Computer Science graduate from Universitas Udayana.",
   },
   twitter: { card: "summary_large_image" },
 };

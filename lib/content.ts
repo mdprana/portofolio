@@ -26,7 +26,7 @@ export const profile = {
     "I believe technology is worth building when it solves a real problem. I care about models people can trust, data that stays honest, and tools that feel simple to use.",
   ],
   email: "mdpranajaya@gmail.com",
-  location: "Bali, Indonesia — WITA (UTC+8)",
+  location: "Bali, Indonesia, WITA (UTC+8)",
   locationShort: "Bali, Indonesia",
   socialLine: "LinkedIn · GitHub · Threads",
   resumeUrl: "https://drive.google.com/file/d/1jn6_Uvxg9fWjWL0Hxom9VQORqT9UzLdW/view?usp=drive_link",
@@ -164,6 +164,14 @@ export const tools: Tool[] = [
 
 /** Timeline items (25:222) — About page only. */
 export const timeline = [
+  {
+    period: "Start immediately",
+    role: "Apple Developer Academy @ UC, Surabaya - Cohort 2027",
+    org: "Universitas Ciputra, Surabaya",
+    logo: "/logos/experience/apple-uc.webp",
+    logoLarge: true,
+    description: "Cohort 2027.",
+  },
   {
     period: "Sep 2026–Present",
     role: "Brilliant Internship Assistant",
@@ -396,7 +404,7 @@ export const projects: Project[] = [
       approach:
         "I built it with Laravel 11, Blade and Tailwind CSS on SQLite, with Chart.js for the dashboard. It covers purchase orders, raw material receiving with live yield estimates, batch and lot traceability, production sessions per stage, and packing with surplus tracking, plus readable light and dark themes.",
       result:
-        "A public demo on Vercel with fictional seed data that can be reset. The dashboard shows per-product process and packing progress, early warnings, a stock summary and a 7-day output chart. Gallery images are read-only captures of the demo; no real buyers or production volumes are claimed.",
+        "A public demo on Vercel with resettable fictional seed data, also used in the gallery. The dashboard shows per-product process and packing progress, early warnings, a stock summary and a 7-day output chart.",
     },
     metrics: [],
   },
@@ -417,10 +425,10 @@ export const projects: Project[] = [
       height: 1440,
     },
     gallery: [
-      { src: "/projects/siraja/overview.webp", alt: "SIRAJA home category cards for Normal, Murmur and Artifact; performance tiles excluded.", width: 1440, height: 390 },
-      { src: "/projects/siraja/upload.webp", alt: "SIRAJA empty audio-upload interface with supported formats and preprocessing notes, captured locally.", width: 1440, height: 1320 },
-      { src: "/projects/siraja/signals.webp", alt: "Actual SIRAJA waveform and spectrogram visualizations from a local app capture; not a diagnostic result.", width: 1400, height: 1200 },
-      { src: "/projects/siraja/about.webp", alt: "SIRAJA methodology crop showing CNN-LSTM architecture and 52 MFCC features; performance claims excluded.", width: 1440, height: 350 },
+      { src: "/projects/siraja/overview.webp", alt: "SIRAJA home category cards describing Normal, Murmur and Artifact heart sounds.", width: 1440, height: 390 },
+      { src: "/projects/siraja/upload.webp", alt: "SIRAJA empty audio-upload interface with supported formats and preprocessing notes.", width: 1440, height: 1320 },
+      { src: "/projects/siraja/signals.webp", alt: "SIRAJA waveform and spectrogram visualizations of an audio recording, not a diagnostic result.", width: 1400, height: 1200 },
+      { src: "/projects/siraja/about.webp", alt: "SIRAJA methodology section describing CNN-LSTM architecture and 52 MFCC features.", width: 1440, height: 350 },
     ],
     summary:
       "An academic heart-sound classification app using 52 MFCC features and a CNN-LSTM model to predict Normal, Murmur or Artifact.",
@@ -431,7 +439,7 @@ export const projects: Project[] = [
       approach:
         "Our team used 52 MFCC features with a CNN-LSTM model and built a Streamlit interface for audio upload, class predictions, waveforms and spectrograms.",
       result:
-        "The app presents three predicted categories and signal visualizations. It is a screening aid, not a diagnostic device, and does not replace professional medical assessment. Screenshots capture the original app locally, not a verified live demo.",
+        "The app presents three predicted categories and signal visualizations. It is a screening aid, not a diagnostic device, and does not replace professional medical assessment. Screenshots show a local run of the academic app; a live demo has not been verified.",
     },
     metrics: [],
   },
@@ -466,7 +474,7 @@ export const projects: Project[] = [
       approach:
         "The desktop demo combines OpenCV face detection, GLCM feature extraction and an artificial neural network. A Streamlit interface provides image-upload and camera-snapshot inputs. The desktop GLCM and Streamlit histogram/summary-statistic feature pipelines differ; web inference equivalence is not verified.",
       result:
-        "Repository includes desktop webcam demo, Streamlit interface and saved notebook evaluation outputs. Streamlit analyzes individual images or camera snapshots, not continuous video. Expression labels do not establish a person's internal emotional state. Notebook outputs are not independently reproduced. App screenshots were captured locally, not verified as a live demo.",
+        "The repository includes a desktop webcam demo, a Streamlit interface and saved notebook evaluation outputs that have not been independently reproduced. Streamlit analyzes individual images or camera snapshots, not continuous video. Expression labels do not establish a person's internal emotional state. App screenshots show a local run; a live demo has not been verified.",
     },
     metrics: [],
   },
@@ -566,7 +574,7 @@ export const projects: Project[] = [
     gallery: [
       { src: "/projects/substrate-dev-template/home.webp", alt: "Polkadot.js Interface public home screen with RPC connection and chain exploration controls.", width: 2880, height: 1800 },
       { src: "/projects/substrate-dev-template/chain-state.webp", alt: "Polkadot.js Interface public chain-state screen for preparing chain storage queries.", width: 2880, height: 1800 },
-      { src: "/projects/substrate-dev-template/extrinsics.webp", alt: "Polkadot.js Interface public extrinsics preparation screen; no transaction submitted during capture.", width: 2880, height: 1800 },
+      { src: "/projects/substrate-dev-template/extrinsics.webp", alt: "Polkadot.js Interface public extrinsics preparation screen with transaction controls; execution is unverified.", width: 2880, height: 1800 },
     ],
     summary:
       "A responsive React and TypeScript interface for exploring Substrate chain state, preparing extrinsics and token transfers.",
@@ -578,7 +586,7 @@ export const projects: Project[] = [
       approach:
         "I contributed the interface on a bootcamp starter repository, not the original chain architecture. React 19, TypeScript, Tailwind CSS and Polkadot.js API connect the interface to Westend, local Zombienet or a custom RPC endpoint, with wallet connection and transaction preparation controls.",
       result:
-        "A public interface with chain-state, extrinsic and transfer screens. Screenshots show the public interface only; no transaction was submitted during capture. Transfer execution is not independently verified, and production readiness or original runtime design is not claimed.",
+        "A public bootcamp interface with chain-state, extrinsic and transfer preparation screens. Screenshots show preparation only. Transaction submission and transfer execution have not been independently verified; this is not a production-ready runtime implementation.",
     },
     metrics: [],
   },
@@ -601,10 +609,10 @@ export const projects: Project[] = [
     gallery: [
       { src: "/projects/agen-inbox/dashboard-light.webp", alt: "Agen Inbox light desktop overview with synthetic demonstration data.", width: 2880, height: 1864 },
       { src: "/projects/agen-inbox/dashboard-dark.webp", alt: "Agen Inbox dark desktop overview with synthetic demonstration data.", width: 2880, height: 1864 },
-      { src: "/projects/agen-inbox/message-detail.webp", alt: "Agen Inbox desktop message detail with synthetic demonstration data, no activation.", width: 2880, height: 1864 },
-      { src: "/projects/agen-inbox/manual-review.webp", alt: "Agen Inbox desktop manual review form with synthetic demonstration data; no status saved.", width: 2880, height: 1864 },
-      { src: "/projects/agen-inbox/settings.webp", alt: "Agen Inbox desktop settings with synthetic demonstration data, empty fields and no link issued.", width: 2880, height: 1864 },
-      { src: "/projects/agen-inbox/login-desktop.webp", alt: "Agen Inbox desktop public login, no credentials, empty fields.", width: 2880, height: 1864 },
+      { src: "/projects/agen-inbox/message-detail.webp", alt: "Agen Inbox desktop message detail showing alias email with synthetic demonstration data.", width: 2880, height: 1864 },
+      { src: "/projects/agen-inbox/manual-review.webp", alt: "Agen Inbox desktop manual review form showing status options with synthetic demonstration data.", width: 2880, height: 1864 },
+      { src: "/projects/agen-inbox/settings.webp", alt: "Agen Inbox desktop settings with synthetic demonstration data and empty input fields.", width: 2880, height: 1864 },
+      { src: "/projects/agen-inbox/login-desktop.webp", alt: "Agen Inbox desktop public login with empty credential fields.", width: 2880, height: 1864 },
     ],
     summary:
       "A private workspace for reviewing alias email and manually recording follow-up results in Google Sheets.",
@@ -616,7 +624,7 @@ export const projects: Project[] = [
       approach:
         "I built the workspace with Next.js and React, Google Sheets integration, Cloudflare email ingestion and Upstash-backed session storage. Review stays manual, with BERHASIL/GAGAL updates limited to the selected Status cell and no automatic activation.",
       result:
-        "A restricted-access email review workspace. Gallery and cover workspace views use synthetic demonstration data captured from the real frontend in local isolation. The public login uses no credentials. No live mailbox read, activation or Google Sheets write was performed or verified for this showcase. The repository is private.",
+        "A restricted-access workspace with a private repository. Workspace images show the real frontend running locally with synthetic demonstration data; the public login is shown with empty fields. Live mailbox access, activation and Google Sheets writes remain unverified.",
     },
     metrics: [],
   },
