@@ -370,6 +370,45 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "snag",
+    title: "Snag",
+    year: "2026",
+    tags: ["Web"],
+    featured: false,
+    role: "Full-stack Developer",
+    stack: "Next.js, React, TypeScript, Tailwind CSS, SQLite, Vercel",
+    type: "Personal Project / Free-game Discovery",
+    cover: ["#0b0a09", "#161412"],
+    image: {
+      src: "/projects/snag.png",
+      alt: "Snag laptop mockup showing the public homepage with the upcoming Alien: Isolation card and the official Snag logo on a dark background.",
+      width: 1296,
+      height: 1440,
+    },
+    gallery: [
+      { src: "/projects/snag/home.webp", alt: "Snag public homepage showing the next drop, upcoming Alien: Isolation card and source freshness notice.", width: 2880, height: 1460 },
+      { src: "/projects/snag/feed.webp", alt: "Snag feed with nothing free now, two upcoming Epic games and a separately labeled key giveaway.", width: 2880, height: 1880 },
+      { src: "/projects/snag/game-details.webp", alt: "Alien: Isolation public detail showing upcoming status, regional notice, store summary and source-linked metadata.", width: 2880, height: 1800 },
+      { src: "/projects/snag/mobile-board.webp", alt: "Snag on three phones at 390 pixels wide: homepage with the upcoming Alien: Isolation card, the feed with nothing free now and a key giveaway, and the Alien: Isolation detail page.", width: 2880, height: 1800 },
+      { src: "/projects/snag/mobile-home-full.webp", alt: "Full signed-out Snag mobile homepage with upcoming games, source freshness, notification setup and the self-host guide.", width: 780, height: 4008 },
+      { src: "/projects/snag/mobile-feed-full.webp", alt: "Full signed-out Snag mobile feed with an empty free-now section, two upcoming Epic games and a separate key giveaway.", width: 780, height: 2186 },
+      { src: "/projects/snag/mobile-detail-full.webp", alt: "Full signed-out Alien: Isolation mobile detail with upcoming status, regional availability, store summary, metadata and media.", width: 780, height: 3644 },
+    ],
+    summary:
+      "A free-game discovery app that brings Epic Games Store and Steam offers into one feed, with claim windows, game details and links to the original store.",
+    repoUrl: "https://github.com/mdprana/snag",
+    demoUrl: "https://snag.mdprana.site",
+    caseStudy: {
+      problem:
+        "Limited-time giveaways are easy to miss when offers, start times and game details are spread across different stores.",
+      approach:
+        "I built a Next.js and TypeScript app with a database-backed feed, separate upcoming and key-giveaway sections, UTC claim windows and source-linked game details. The app also includes Steam sign-in, personal claim tracking and PWA notification preferences.",
+      result:
+        "The public app shows current offer states, including empty periods between drops, and keeps source freshness and regional availability visible. Claiming happens at the original store. Sign-in, account tracking and notification delivery were not exercised for this showcase.",
+    },
+    metrics: [],
+  },
+  {
     slug: "fishpro",
     title: "FishPro",
     year: "2026",
@@ -409,6 +448,44 @@ export const projects: Project[] = [
     metrics: [],
   },
   {
+    slug: "agen-inbox",
+    title: "Agen Inbox",
+    year: "2026",
+    tags: ["Web"],
+    featured: true,
+    role: "Full-stack Developer",
+    stack: "Next.js, React, Google Sheets API, Cloudflare, Upstash, Vercel",
+    type: "Private Workspace / Email Workflow",
+    cover: covers[1],
+    image: {
+      src: "/projects/agen-inbox.webp",
+      alt: "Agen Inbox device composition: synthetic demonstration desktop on a laptop and inbox on one phone, public login on the other phone.",
+      width: 1296,
+      height: 1440,
+    },
+    gallery: [
+      { src: "/projects/agen-inbox/dashboard-light.webp", alt: "Agen Inbox light desktop overview with synthetic demonstration data.", width: 2880, height: 1864 },
+      { src: "/projects/agen-inbox/dashboard-dark.webp", alt: "Agen Inbox dark desktop overview with synthetic demonstration data.", width: 2880, height: 1864 },
+      { src: "/projects/agen-inbox/message-detail.webp", alt: "Agen Inbox desktop message detail showing alias email with synthetic demonstration data.", width: 2880, height: 1864 },
+      { src: "/projects/agen-inbox/manual-review.webp", alt: "Agen Inbox desktop manual review form showing status options with synthetic demonstration data.", width: 2880, height: 1864 },
+      { src: "/projects/agen-inbox/settings.webp", alt: "Agen Inbox desktop settings with synthetic demonstration data and empty input fields.", width: 2880, height: 1864 },
+      { src: "/projects/agen-inbox/login-desktop.webp", alt: "Agen Inbox desktop public login with empty credential fields.", width: 2880, height: 1864 },
+    ],
+    summary:
+      "A private workspace for reviewing alias email and manually recording follow-up results in Google Sheets.",
+    repoUrl: "https://github.com/mdprana/agen-inbox",
+    demoUrl: "https://agen-inbox.vercel.app/",
+    caseStudy: {
+      problem:
+        "Keep alias email review and spreadsheet follow-up together without automatically deciding or activating anything.",
+      approach:
+        "I built the workspace with Next.js and React, Google Sheets integration, Cloudflare email ingestion and Upstash-backed session storage. Review stays manual, with BERHASIL/GAGAL updates limited to the selected Status cell and no automatic activation.",
+      result:
+        "A restricted-access workspace with a private repository. Workspace images show the real frontend running locally with synthetic demonstration data; the public login is shown with empty fields. Live mailbox access, activation and Google Sheets writes remain unverified.",
+    },
+    metrics: [],
+  },
+  {
     slug: "siraja",
     title: "SIRAJA",
     year: "2025",
@@ -440,41 +517,6 @@ export const projects: Project[] = [
         "Our team used 52 MFCC features with a CNN-LSTM model and built a Streamlit interface for audio upload, class predictions, waveforms and spectrograms.",
       result:
         "The app presents three predicted categories and signal visualizations. It is a screening aid, not a diagnostic device, and does not replace professional medical assessment. Screenshots show a local run of the academic app; a live demo has not been verified.",
-    },
-    metrics: [],
-  },
-  {
-    slug: "emotiscan",
-    title: "EmotiScan",
-    year: "2024",
-    tags: ["Machine Learning"],
-    featured: false,
-    role: "Developer",
-    stack: "Python, OpenCV, TensorFlow, scikit-image, Streamlit",
-    type: "Academic Project / Facial Expression Recognition",
-    cover: covers[1],
-    image: {
-      src: "/projects/emotiscan.webp",
-      alt: "EmotiScan cover: camera-mode interface in a laptop mockup with tablets showing the class distribution and confusion matrix, on a dark purple background; no face or prediction result shown.",
-      width: 1296,
-      height: 1440,
-    },
-    gallery: [
-      { src: "/projects/emotiscan/upload.webp", alt: "EmotiScan local Streamlit image-upload empty state with no face or inference result.", width: 1680, height: 410 },
-      { src: "/projects/emotiscan/camera.webp", alt: "EmotiScan local camera-snapshot empty state requesting camera permission; no face or continuous video shown.", width: 1680, height: 980 },
-      { src: "/projects/emotiscan/distribution.webp", alt: "Persisted notebook output showing class distribution across eight expression labels; not independently reproduced.", width: 859, height: 590 },
-      { src: "/projects/emotiscan/confusion.webp", alt: "Persisted notebook evaluation output showing a confusion matrix across eight expression labels; not independently reproduced or verified for web inference.", width: 793, height: 624 },
-    ],
-    summary:
-      "An academic facial-expression recognition project exploring GLCM texture features and an artificial neural network across eight AffectNet classes.",
-    repoUrl: "https://github.com/mdprana/Realtime-Face-Emotion-Recognition-Using-GLCM-and-ANN",
-    caseStudy: {
-      problem:
-        "Explore texture-based facial-expression classification across anger, disgust, fear, happiness, neutral, sadness, surprise and contempt.",
-      approach:
-        "The desktop demo combines OpenCV face detection, GLCM feature extraction and an artificial neural network. A Streamlit interface provides image-upload and camera-snapshot inputs. The desktop GLCM and Streamlit histogram/summary-statistic feature pipelines differ; web inference equivalence is not verified.",
-      result:
-        "The repository includes a desktop webcam demo, a Streamlit interface and saved notebook evaluation outputs that have not been independently reproduced. Streamlit analyzes individual images or camera snapshots, not continuous video. Expression labels do not establish a person's internal emotional state. App screenshots show a local run; a live demo has not been verified.",
     },
     metrics: [],
   },
@@ -516,46 +558,6 @@ export const projects: Project[] = [
     metrics: [],
   },
   {
-    slug: "insight-ptn",
-    title: "Insight-PTN",
-    year: "2025",
-    tags: ["Data", "Machine Learning"],
-    featured: false,
-    role: "Junior Data Science Intern",
-    stack: "Python, pandas, scikit-learn, Plotly, Streamlit",
-    type: "Internship Team Project / Data Dashboard",
-    cover: covers[1],
-    image: {
-      src: "/projects/insight-ptn.webp",
-      alt: "Insight-PTN dashboard presentation showing the data visualization page on a laptop and the cluster analysis page on a tilted screen, on a dark maroon background.",
-      width: 1296,
-      height: 1440,
-    },
-    gallery: [
-      { src: "/projects/insight-ptn/overview.webp", alt: "Insight-PTN home page dataset summary: 411 records, 273 study programs, 62 public universities and an average of 368 applicants, with dataset notes.", width: 2880, height: 1800 },
-      { src: "/projects/insight-ptn/relationships.webp", alt: "Visualisasi Data page, Hubungan Antar Variabel tab: X, Y and color selectors above a scatter of 2024 applicants against minimum starting salary, colored by difficulty level.", width: 2880, height: 1800 },
-      { src: "/projects/insight-ptn/correlation.webp", alt: "Correlation matrix heatmap of the numeric study-program features below the applicant and salary scatter.", width: 2880, height: 1800 },
-      { src: "/projects/insight-ptn/top-programs.webp", alt: "Top Jurusan tab: top 10 study programs bar chart by university with a detail table listing programs such as Aktuaria and Hubungan Internasional.", width: 2880, height: 1800 },
-      { src: "/projects/insight-ptn/clusters.webp", alt: "Analisis Cluster page: study-program count per K-Means cluster, a PCA cluster scatter and a cluster scatter of applicants against salary.", width: 2880, height: 1800 },
-      { src: "/projects/insight-ptn/cluster-profile.webp", alt: "Guide to reading the PCA and scatter charts above a radar chart comparing the characteristics of each cluster.", width: 2880, height: 1800 },
-      { src: "/projects/insight-ptn/difficulty.webp", alt: "Heatmap of difficulty-level proportions per cluster with interpretation notes and a study-program list selector for each cluster.", width: 2880, height: 1800 },
-      { src: "/projects/insight-ptn/recommendations.webp", alt: "Sistem Rekomendasi results: ranked study-program cards showing 2024 applicants, starting salary range and graduation rate.", width: 2880, height: 1800 },
-    ],
-    summary:
-      "An interactive Streamlit dashboard that analyzes 411 social-science (IPS) study programs across 62 Indonesian public universities to surface programs with fewer applicants but strong job prospects.",
-    repoUrl: "https://github.com/mdprana/ips-ptn-dashboard",
-    demoUrl: "https://tim10d-dashboard.streamlit.app",
-    caseStudy: {
-      problem:
-        "Prospective students tend to compete for the same popular programs, while less crowded IPS programs with good career outcomes are hard to find in one place.",
-      approach:
-        "Built during my PT Vinix Seven Aurum (VINIX7) internship as a 4-person team under mentor Musayyanah. The dashboard groups programs with K-Means into 4 clusters, maps them across Indonesia, ranks top programs and recommends programs from user preferences such as applicant count, salary, location and difficulty. I applied the clustering and built the recommendation and visualization features.",
-      result:
-        "A public Streamlit app with five pages: overview, data visualization, cluster analysis, recommendations and an about guide. Data comes from university pages and other public sources and is meant as a reference to confirm with official sources, not a final admission decision.",
-    },
-    metrics: [],
-  },
-  {
     slug: "substrate-dev-template",
     title: "Polkadot.js Interface",
     year: "2025",
@@ -591,40 +593,37 @@ export const projects: Project[] = [
     metrics: [],
   },
   {
-    slug: "agen-inbox",
-    title: "Agen Inbox",
-    year: "2026",
-    tags: ["Web"],
-    featured: true,
-    role: "Full-stack Developer",
-    stack: "Next.js, React, Google Sheets API, Cloudflare, Upstash, Vercel",
-    type: "Private Workspace / Email Workflow",
+    slug: "emotiscan",
+    title: "EmotiScan",
+    year: "2024",
+    tags: ["Machine Learning"],
+    featured: false,
+    role: "Developer",
+    stack: "Python, OpenCV, TensorFlow, scikit-image, Streamlit",
+    type: "Academic Project / Facial Expression Recognition",
     cover: covers[1],
     image: {
-      src: "/projects/agen-inbox.webp",
-      alt: "Agen Inbox device composition: synthetic demonstration desktop on a laptop and inbox on one phone, public login on the other phone.",
+      src: "/projects/emotiscan.webp",
+      alt: "EmotiScan cover: camera-mode interface in a laptop mockup with tablets showing the class distribution and confusion matrix, on a dark purple background; no face or prediction result shown.",
       width: 1296,
       height: 1440,
     },
     gallery: [
-      { src: "/projects/agen-inbox/dashboard-light.webp", alt: "Agen Inbox light desktop overview with synthetic demonstration data.", width: 2880, height: 1864 },
-      { src: "/projects/agen-inbox/dashboard-dark.webp", alt: "Agen Inbox dark desktop overview with synthetic demonstration data.", width: 2880, height: 1864 },
-      { src: "/projects/agen-inbox/message-detail.webp", alt: "Agen Inbox desktop message detail showing alias email with synthetic demonstration data.", width: 2880, height: 1864 },
-      { src: "/projects/agen-inbox/manual-review.webp", alt: "Agen Inbox desktop manual review form showing status options with synthetic demonstration data.", width: 2880, height: 1864 },
-      { src: "/projects/agen-inbox/settings.webp", alt: "Agen Inbox desktop settings with synthetic demonstration data and empty input fields.", width: 2880, height: 1864 },
-      { src: "/projects/agen-inbox/login-desktop.webp", alt: "Agen Inbox desktop public login with empty credential fields.", width: 2880, height: 1864 },
+      { src: "/projects/emotiscan/upload.webp", alt: "EmotiScan local Streamlit image-upload empty state with no face or inference result.", width: 1680, height: 410 },
+      { src: "/projects/emotiscan/camera.webp", alt: "EmotiScan local camera-snapshot empty state requesting camera permission; no face or continuous video shown.", width: 1680, height: 980 },
+      { src: "/projects/emotiscan/distribution.webp", alt: "Persisted notebook output showing class distribution across eight expression labels; not independently reproduced.", width: 859, height: 590 },
+      { src: "/projects/emotiscan/confusion.webp", alt: "Persisted notebook evaluation output showing a confusion matrix across eight expression labels; not independently reproduced or verified for web inference.", width: 793, height: 624 },
     ],
     summary:
-      "A private workspace for reviewing alias email and manually recording follow-up results in Google Sheets.",
-    repoUrl: "https://github.com/mdprana/agen-inbox",
-    demoUrl: "https://agen-inbox.vercel.app/",
+      "An academic facial-expression recognition project exploring GLCM texture features and an artificial neural network across eight AffectNet classes.",
+    repoUrl: "https://github.com/mdprana/Realtime-Face-Emotion-Recognition-Using-GLCM-and-ANN",
     caseStudy: {
       problem:
-        "Keep alias email review and spreadsheet follow-up together without automatically deciding or activating anything.",
+        "Explore texture-based facial-expression classification across anger, disgust, fear, happiness, neutral, sadness, surprise and contempt.",
       approach:
-        "I built the workspace with Next.js and React, Google Sheets integration, Cloudflare email ingestion and Upstash-backed session storage. Review stays manual, with BERHASIL/GAGAL updates limited to the selected Status cell and no automatic activation.",
+        "The desktop demo combines OpenCV face detection, GLCM feature extraction and an artificial neural network. A Streamlit interface provides image-upload and camera-snapshot inputs. The desktop GLCM and Streamlit histogram/summary-statistic feature pipelines differ; web inference equivalence is not verified.",
       result:
-        "A restricted-access workspace with a private repository. Workspace images show the real frontend running locally with synthetic demonstration data; the public login is shown with empty fields. Live mailbox access, activation and Google Sheets writes remain unverified.",
+        "The repository includes a desktop webcam demo, a Streamlit interface and saved notebook evaluation outputs that have not been independently reproduced. Streamlit analyzes individual images or camera snapshots, not continuous video. Expression labels do not establish a person's internal emotional state. App screenshots show a local run; a live demo has not been verified.",
     },
     metrics: [],
   },

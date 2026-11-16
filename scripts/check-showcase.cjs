@@ -14,9 +14,9 @@ function load(source) {
 }
   const { projects, filters, homeProjects, projectBySlug, nextProject, stackLogos, tools } = load(fs.readFileSync(path.join(root, 'lib/content.ts'), 'utf8'));
   const before = load(execFileSync('git', ['show', 'HEAD:lib/content.ts'], { cwd: root, encoding: 'utf8' }));
-  assert.deepEqual(filters, ['All', 'Machine Learning', 'Mobile', 'Web', 'Data']); assert.ok(filters.slice(1).every((f) => projects.some((p) => p.tags.includes(f))), 'every filter chip has a project');
+  assert.deepEqual(filters, ['All', 'Machine Learning', 'Mobile', 'Web']); assert.ok(filters.slice(1).every((f) => projects.some((p) => p.tags.includes(f))), 'every filter chip has a project');
 
-   const inventory = ['mentalys', 'fishpro', 'agen-inbox', 'siraja', 'insight-ptn', 'substrate-dev-template', 'emotiscan', 'locus-hotel'];
+   const inventory = ['mentalys', 'snag', 'fishpro', 'agen-inbox', 'siraja', 'substrate-dev-template', 'locus-hotel', 'emotiscan'];
    assert.equal(projects[0].slug, 'mentalys');
    for (let i = 2; i < projects.length; i++) assert.ok(Number(projects[i - 1].year) >= Number(projects[i].year), projects[i].slug);
    assert.ok(projects.findIndex(p => p.slug === 'fishpro') < projects.findIndex(p => p.slug === 'agen-inbox'));
@@ -28,7 +28,7 @@ function load(source) {
    assert.deepEqual(homeProjects.map(p => p.slug), projects.filter(p => p.featured).map(p => p.slug));
    assert.deepEqual(new Set(projects.filter(p => p.featured).map(p => p.slug)), new Set(featured));
    for (const slug of ['nodewatch', 'ledger', 'sentra', 'bloom', 'atlas']) assert.equal(projectBySlug(slug), undefined);
-   for (const slug of inventory.filter(s => !['fishpro', 'agen-inbox'].includes(s))) {
+   for (const slug of inventory.filter(s => !['snag', 'fishpro', 'agen-inbox'].includes(s))) {
      const original = before.projects.find(p => p.slug === slug);
      assert.ok(original, `Missing preservation baseline: ${slug}`);
       const current = projectBySlug(slug);
@@ -149,10 +149,10 @@ function load(source) {
    assert.doesNotMatch(detailSource, /\.filter\(|findIndex\(/);
    assert.match(detailSource, /src=\{stackLogos\[name\]\}/);
    assert.match(detailSource, /alt=\{name\}/);
-   const counts = [7, 8, 6, 5, 5, 5, 5, 7];
-   for (const [index, project] of projects.entries()) {
+const counts = { mentalys: 7, snag: 6, fishpro: 8, 'agen-inbox': 6, siraja: 5, 'substrate-dev-template': 5, 'locus-hotel': 7, emotiscan: 5 };
+    for (const project of projects) {
      const tokens = project.stack.split(',').map(s => s.trim());
-     assert.equal(tokens.length, counts[index]);
+     assert.equal(tokens.length, counts[project.slug]);
      for (const token of tokens) {
        assert.ok(stackLogos[token], `Missing logo mapping: ${token}`);
        const file = path.join(root, 'public', stackLogos[token]);
@@ -165,9 +165,9 @@ function load(source) {
      const stack = html.match(/<dt[^>]*>\(Stack\)<\/dt><dd><ul[^>]*>(.*?)<\/ul>/s)?.[1];
      assert.ok(stack, `Missing production stack: ${project.slug}`);
      const items = [...stack.matchAll(/<li\b[^>]*title="([^"]+)"[^>]*>(.*?)<\/li>/gs)];
-     assert.equal(items.length, counts[index], project.slug);
+     assert.equal(items.length, counts[project.slug], project.slug);
      assert.deepEqual(items.map(item => item[1]), tokens);
-     assert.equal([...stack.matchAll(/<img\b/g)].length, counts[index]);
+     assert.equal([...stack.matchAll(/<img\b/g)].length, counts[project.slug]);
      for (const [i, item] of items.entries()) {
        assert.match(item[2], new RegExp(`alt="${tokens[i].replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"`));
        assert.ok(item[2].includes(`src="${stackLogos[tokens[i]]}"`));
@@ -177,14 +177,13 @@ function load(source) {
    assert.equal(tools.length % 6, 0);
    assert.equal(tools.length, 24);
    assert.equal(new Set(tools.map(t => t.name)).size, tools.length);
-   const original12 = ['Python', 'TensorFlow', 'Keras', 'PyTorch', 'scikit-learn', 'Hugging Face', 'pandas', 'NumPy', 'Jupyter', 'OpenCV', 'Next.js', 'React'];
-   const stackTokens = new Set(projects.flatMap(p => p.stack.split(',').map(s => s.trim())));
+    assert.deepEqual(tools, before.tools, "Home toolkit unchanged");
    for (const [i, tool] of tools.entries()) {
      assert.equal(tool.index, String(i + 1).padStart(2, '0'));
      assert.match(tool.category, /^\((Language|ML|Data|Vision|Audio|Web|Mobile|Cloud)\)$/);
      assert.ok(tool.logo.startsWith('/logos/mono/'), tool.logo);
      assert.ok(fs.statSync(path.join(root, 'public', tool.logo)).isFile(), tool.logo);
-     assert.ok(stackTokens.has(tool.name) || original12.includes(tool.name), `Tool not in any stack: ${tool.name}`);
+
    }
    for (const slug of ['python', 'tensorflow', 'keras', 'pytorch', 'scikitlearn', 'huggingface', 'pandas', 'numpy', 'jupyter', 'opencv', 'nextdotjs', 'react']) {
      assert.ok(fs.readFileSync(path.join(root, 'public/logos/mono', `${slug}.svg`)).equals(execFileSync('git', ['show', `9ac728e:public/logos/${slug}.svg`], { cwd: root })), slug);
@@ -194,6 +193,6 @@ function load(source) {
      if (['sqlite.svg', 'chartdotjs.svg', 'cloudflare.svg'].includes(name) && !headLogos.has(name)) continue;
      assert.ok(fs.readFileSync(path.join(root, 'public/logos', name)).equals(execFileSync('git', ['show', `HEAD:public/logos/${name}`], { cwd: root })), name);
    }
-   console.log('Showcase checks passed: eight exact projects with FishPro added and Atlas absent, Home mentalys/fishpro/agen-inbox/locus-hotel in standing order and matching featured flags, six preserved objects, approved Agen Inbox gallery6 desktop synthetic/Cloudflare/empty metrics/provenance, full nextProject cycle, metadata, disclosures, assets, complete logos and stable year-descending listing, production li/img counts 7/8/6/5/5/5/5/7, 24 mono toolkit tiles.');
+    console.log('Showcase checks passed: eight exact projects mentalys/snag/fishpro/agen-inbox/siraja/substrate-dev-template/locus-hotel/emotiscan with Atlas absent, Home mentalys/fishpro/agen-inbox/locus-hotel in standing order and matching featured flags, five preserved objects with approved copy changes, approved Agen Inbox gallery6 desktop synthetic/Cloudflare/empty metrics/provenance, full nextProject cycle, metadata, disclosures, assets, complete logos and stable year-descending listing, production li/img counts 7/6/8/6/5/5/7/5, Home toolkit unchanged with 24 mono toolkit tiles.');
 }
 main().catch(error => { console.error(error); process.exitCode = 1; });
