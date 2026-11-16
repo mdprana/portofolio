@@ -34,8 +34,9 @@ function inventory(content) {
   const snag = content.projectBySlug('snag');
   assert.deepEqual([snag.title, snag.year, snag.tags, snag.featured, snag.role, snag.type, snag.stack, snag.demoUrl, snag.repoUrl, snag.metrics], ['Snag', '2026', ['Web'], false, 'Full-stack Developer', 'Personal Project / Free-game Discovery', 'Next.js, React, TypeScript, Tailwind CSS, SQLite, Vercel', 'https://snag.mdprana.site', 'https://github.com/mdprana/snag', []]);
   assert.deepEqual(content.filters, ['All', 'Machine Learning', 'Mobile', 'Web']);
-   assert.equal(snag.gallery.length, 7);
-   assert.deepEqual(snag.gallery.map(asset => asset.src), ['home.webp', 'feed.webp', 'game-details.webp', 'mobile-board.webp', 'mobile-home-full.webp', 'mobile-feed-full.webp', 'mobile-detail-full.webp'].map(file => `/projects/snag/${file}`));
+   assert.equal(snag.gallery.length, 5);
+   assert.deepEqual(snag.gallery.map(asset => asset.src), ['home.webp', 'feed.webp', 'game-details.webp', 'mobile-board.webp', 'mobile-detail-board.webp'].map(file => `/projects/snag/${file}`));
+   assert.doesNotMatch(JSON.stringify(snag.gallery), /mobile-(home|feed|detail)-full/);
   for (const name of snag.stack.split(', ')) assert.ok(fs.statSync(path.join(root, 'public', content.stackLogos[name])).isFile(), name);
   assert.deepEqual([snag.image.width, snag.image.height], [1296, 1440]);
   assert.equal(snag.image.src, '/projects/snag.png');

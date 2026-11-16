@@ -390,9 +390,7 @@ export const projects: Project[] = [
       { src: "/projects/snag/feed.webp", alt: "Snag feed with nothing free now, two upcoming Epic games and a separately labeled key giveaway.", width: 2880, height: 1880 },
       { src: "/projects/snag/game-details.webp", alt: "Alien: Isolation public detail showing upcoming status, regional notice, store summary and source-linked metadata.", width: 2880, height: 1800 },
       { src: "/projects/snag/mobile-board.webp", alt: "Snag on three phones at 390 pixels wide: homepage with the upcoming Alien: Isolation card, the feed with nothing free now and a key giveaway, and the Alien: Isolation detail page.", width: 2880, height: 1800 },
-      { src: "/projects/snag/mobile-home-full.webp", alt: "Full signed-out Snag mobile homepage with upcoming games, source freshness, notification setup and the self-host guide.", width: 780, height: 4008 },
-      { src: "/projects/snag/mobile-feed-full.webp", alt: "Full signed-out Snag mobile feed with an empty free-now section, two upcoming Epic games and a separate key giveaway.", width: 780, height: 2186 },
-      { src: "/projects/snag/mobile-detail-full.webp", alt: "Full signed-out Alien: Isolation mobile detail with upcoming status, regional availability, store summary, metadata and media.", width: 780, height: 3644 },
+      { src: "/projects/snag/mobile-detail-board.webp", alt: "Snag lower sections on three phones: homepage notification setup and self-host guide, feed key giveaway, and Alien: Isolation About, metadata and media.", width: 2880, height: 1800 },
     ],
     summary:
       "A free-game discovery app that brings Epic Games Store and Steam offers into one feed, with claim windows, game details and links to the original store.",
