@@ -15,7 +15,7 @@ const expected = ['mentalys', 'snag', 'fishpro', 'agen-inbox', 'siraja', 'substr
 function inventory(content) {
   assert.deepEqual(content.projects.map(p => p.slug), expected);
   assert.equal(new Set(content.projects.map(p => p.slug)).size, 8);
-  assert.deepEqual(content.homeProjects.map(p => p.slug), ['mentalys', 'fishpro', 'agen-inbox', 'locus-hotel']);
+  assert.deepEqual(content.homeProjects.map(p => p.slug), ['mentalys', 'snag', 'fishpro', 'locus-hotel']);
   assert.equal(content.projectBySlug('insight-ptn'), undefined);
   for (const [i, slug] of expected.entries()) assert.equal(content.nextProject(slug).slug, expected[(i + 1) % 8]);
 }
@@ -29,10 +29,10 @@ function inventory(content) {
   [reordered.projects[1], reordered.projects[2]] = [reordered.projects[2], reordered.projects[1]];
   assert.throws(() => inventory(reordered), assert.AssertionError);
   const before = load(execFileSync('git', ['show', 'HEAD:lib/content.ts'], {cwd: root, encoding:'utf8'}));
-  for (const slug of expected.filter(s => s !== 'snag')) assert.deepEqual(content.projectBySlug(slug), before.projectBySlug(slug), `Preserved ${slug}`);
+  for (const slug of expected.filter(s => s !== 'snag')) assert.deepEqual(content.projectBySlug(slug), slug === 'agen-inbox' ? { ...before.projectBySlug(slug), featured: false } : before.projectBySlug(slug), `Preserved ${slug}`);
   for (const key of ['profile', 'timeline', 'tools', 'stackLogos']) assert.deepEqual(content[key], before[key], `Preserved ${key}`);
   const snag = content.projectBySlug('snag');
-  assert.deepEqual([snag.title, snag.year, snag.tags, snag.featured, snag.role, snag.type, snag.stack, snag.demoUrl, snag.repoUrl, snag.metrics], ['Snag', '2026', ['Web'], false, 'Full-stack Developer', 'Personal Project / Free-game Discovery', 'Next.js, React, TypeScript, Tailwind CSS, SQLite, Vercel', 'https://snag.mdprana.site', 'https://github.com/mdprana/snag', []]);
+  assert.deepEqual([snag.title, snag.year, snag.tags, snag.featured, snag.role, snag.type, snag.stack, snag.demoUrl, snag.repoUrl, snag.metrics], ['Snag', '2026', ['Web'], true, 'Full-stack Developer', 'Personal Project / Free-game Discovery', 'Next.js, React, TypeScript, Tailwind CSS, SQLite, Vercel', 'https://snag.mdprana.site', 'https://github.com/mdprana/snag', []]);
   assert.deepEqual(content.filters, ['All', 'Machine Learning', 'Mobile', 'Web']);
    assert.equal(snag.gallery.length, 5);
    assert.deepEqual(snag.gallery.map(asset => asset.src), ['home.webp', 'feed.webp', 'game-details.webp', 'mobile-board.webp', 'mobile-detail-board.webp'].map(file => `/projects/snag/${file}`));

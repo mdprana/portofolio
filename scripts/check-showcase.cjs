@@ -22,7 +22,7 @@ function load(source) {
    assert.ok(projects.findIndex(p => p.slug === 'fishpro') < projects.findIndex(p => p.slug === 'agen-inbox'));
   assert.deepEqual(projects.map(p => p.slug), inventory);
   assert.equal(new Set(projects.map(p => p.slug)).size, projects.length);
-   const featured = ['mentalys', 'fishpro', 'agen-inbox', 'locus-hotel'];
+   const featured = ['mentalys', 'snag', 'fishpro', 'locus-hotel'];
    assert.deepEqual(homeProjects.map(p => p.slug), featured);
    for (let i = 2; i < homeProjects.length; i++) assert.ok(Number(homeProjects[i - 1].year) >= Number(homeProjects[i].year), homeProjects[i].slug);
    assert.deepEqual(homeProjects.map(p => p.slug), projects.filter(p => p.featured).map(p => p.slug));
@@ -83,7 +83,7 @@ function load(source) {
     const p = projectBySlug(slug);
     assert.deepEqual([p.title, p.year, p.role, p.type, p.stack, p.repoUrl, p.demoUrl], [title, year, role, type, stack, `https://github.com/mdprana/${slug}`, demo]);
     assert.deepEqual(p.tags, ['Web']);
-     assert.equal(p.featured, slug === 'agen-inbox');
+     assert.equal(p.featured, false);
      assert.deepEqual(p.metrics, []);
     assert.ok(p.summary.length > 50);
     assert.equal(p.image.src, `/projects/${slug}.webp`);
@@ -193,6 +193,6 @@ const counts = { mentalys: 7, snag: 6, fishpro: 8, 'agen-inbox': 6, siraja: 5, '
      if (['sqlite.svg', 'chartdotjs.svg', 'cloudflare.svg'].includes(name) && !headLogos.has(name)) continue;
      assert.ok(fs.readFileSync(path.join(root, 'public/logos', name)).equals(execFileSync('git', ['show', `HEAD:public/logos/${name}`], { cwd: root })), name);
    }
-    console.log('Showcase checks passed: eight exact projects mentalys/snag/fishpro/agen-inbox/siraja/substrate-dev-template/locus-hotel/emotiscan with Atlas absent, Home mentalys/fishpro/agen-inbox/locus-hotel in standing order and matching featured flags, five preserved objects with approved copy changes, approved Agen Inbox gallery6 desktop synthetic/Cloudflare/empty metrics/provenance, full nextProject cycle, metadata, disclosures, assets, complete logos and stable year-descending listing, production li/img counts 7/6/8/6/5/5/7/5, Home toolkit unchanged with 24 mono toolkit tiles.');
+    console.log('Showcase checks passed: eight exact projects mentalys/snag/fishpro/agen-inbox/siraja/substrate-dev-template/locus-hotel/emotiscan with Atlas absent, Home mentalys/snag/fishpro/locus-hotel in standing order and matching featured flags, five preserved objects with approved copy changes, approved Agen Inbox gallery6 desktop synthetic/Cloudflare/empty metrics/provenance, full nextProject cycle, metadata, disclosures, assets, complete logos and stable year-descending listing, production li/img counts 7/6/8/6/5/5/7/5, Home toolkit unchanged with 24 mono toolkit tiles.');
 }
 main().catch(error => { console.error(error); process.exitCode = 1; });
