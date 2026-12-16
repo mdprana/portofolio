@@ -36,7 +36,7 @@ export const profile = {
   // About page copy — 4 paragraphs (18:112)
   paragraphs: [
     "I’m Prana, a Computer Science graduate from Universitas Udayana with a GPA of 3.84/4.00. I work across machine learning, data automation, and full-stack development.",
-    "I am a Brilliant Internship Assistant in the Ultra Micro Business Department of PT Bank Rakyat Indonesia (Persero) Tbk, where I support BRILink agent monitoring and build Google Sheets automation and Agen Inbox. I am also a Local Language Specialist Intern on the Data Science team at PT GoTo Gojek Tokopedia Tbk, evaluating Balinese language model responses and GoFood search relevance.",
+    "I am in the Ultra Micro Business Department of PT Bank Rakyat Indonesia (Persero) Tbk, where I support BRILink agent monitoring and build Google Sheets automation and Agen Inbox. I am also a Local Language Specialist Intern on the Data Science team at PT GoTo Gojek Tokopedia Tbk, evaluating Balinese language model responses and GoFood search relevance.",
     "Before that, I supported the Bali SPMB 2026 rollout for 146 schools at PT Metra-Net (Metranet), a subsidiary of PT Telkom Indonesia (Persero) Tbk, and worked as a Junior Data Science Intern at PT Vinix Seven Aurum (VINIX7).",
     "My undergraduate thesis, Mentalys, combines on-device facial and voice emotion analysis with PHQ-9 scoring. It extends the Mentalys team capstone from Bangkit Academy led by Google, GoTo, and Traveloka in 2024, where I graduated with distinction in the Machine Learning cohort.",
     "I co-authored image-captioning research published in JNATIA (Jurnal Nasional Teknologi Informasi dan Aplikasinya) in February 2025, using VGG-16 and LSTM on the Flickr8k dataset with an average BLEU score of 0.415.",
@@ -174,8 +174,8 @@ export const timeline = [
   },
   {
     period: "Sep 2026–Present",
-    role: "Brilliant Internship Assistant",
-    org: "PT Bank Rakyat Indonesia (Persero) Tbk, Ultra Micro Business Department",
+    role: "Ultra Micro Business Department",
+    org: "PT Bank Rakyat Indonesia (Persero) Tbk",
     logo: "/logos/experience/bri.png",
     description:
       "BRILink monitoring, Google Sheets automation, and Agen Inbox workflow support for daily operations.",
